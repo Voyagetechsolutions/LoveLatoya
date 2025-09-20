@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes:wght@400&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Romantic Love Website Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Romantic Color Palette */
+    --background: 25 30% 98%;
+    --foreground: 340 15% 15%;
+
+    --romantic-primary: 348 83% 47%;
+    --romantic-primary-foreground: 25 30% 98%;
+    
+    --romantic-secondary: 340 45% 85%;
+    --romantic-secondary-foreground: 340 15% 15%;
+    
+    --romantic-accent: 45 85% 75%;
+    --romantic-accent-foreground: 340 15% 15%;
+    
+    --romantic-muted: 25 15% 92%;
+    --romantic-muted-foreground: 340 10% 45%;
+    
+    --romantic-card: 0 0% 100%;
+    --romantic-card-foreground: 340 15% 15%;
+    
+    /* Love Theme Specific Colors */
+    --love-red: 348 83% 47%;
+    --love-pink: 340 45% 85%;
+    --love-blush: 340 60% 90%;
+    --love-gold: 45 85% 75%;
+    --love-cream: 25 30% 98%;
+    --love-deep: 340 15% 15%;
+    
+    /* Romantic Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(var(--love-red)), hsl(var(--love-pink)));
+    --gradient-sunset: linear-gradient(135deg, hsl(var(--love-red)) 0%, hsl(var(--love-gold)) 100%);
+    --gradient-dreamy: linear-gradient(180deg, hsl(var(--love-cream)) 0%, hsl(var(--love-blush)) 100%);
+    --gradient-heart: radial-gradient(circle, hsl(var(--love-red) / 0.8), hsl(var(--love-pink) / 0.6));
+    
+    /* Romantic Shadows & Effects */
+    --shadow-romantic: 0 10px 40px -10px hsl(var(--love-red) / 0.3);
+    --shadow-soft: 0 5px 20px -5px hsl(var(--love-pink) / 0.4);
+    --glow-love: 0 0 30px hsl(var(--love-red) / 0.5);
+    --glow-gold: 0 0 25px hsl(var(--love-gold) / 0.6);
+    
+    /* Animation Timing */
+    --transition-romantic: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s ease-in-out;
+    
+    /* Legacy mappings for compatibility */
+    --card: var(--romantic-card);
+    --card-foreground: var(--romantic-card-foreground);
+    --popover: var(--romantic-card);
+    --popover-foreground: var(--romantic-card-foreground);
+    --primary: var(--romantic-primary);
+    --primary-foreground: var(--romantic-primary-foreground);
+    --secondary: var(--romantic-secondary);
+    --secondary-foreground: var(--romantic-secondary-foreground);
+    --muted: var(--romantic-muted);
+    --muted-foreground: var(--romantic-muted-foreground);
+    --accent: var(--romantic-accent);
+    --accent-foreground: var(--romantic-accent-foreground);
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--romantic-primary-foreground);
+    --border: var(--romantic-secondary);
+    --input: var(--romantic-secondary);
+    --ring: var(--romantic-primary);
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Romantic Animations & Effects */
+@layer utilities {
+  .font-romantic {
+    font-family: 'Great Vibes', cursive;
+  }
+  
+  .font-elegant {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .bg-gradient-romantic {
+    background: var(--gradient-romantic);
+  }
+  
+  .bg-gradient-sunset {
+    background: var(--gradient-sunset);
+  }
+  
+  .bg-gradient-dreamy {
+    background: var(--gradient-dreamy);
+  }
+  
+  .bg-gradient-heart {
+    background: var(--gradient-heart);
+  }
+  
+  .text-gradient-romantic {
+    background: var(--gradient-romantic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-sunset {
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .shadow-romantic {
+    box-shadow: var(--shadow-romantic);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .glow-love {
+    box-shadow: var(--glow-love);
+  }
+  
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+  
+  .transition-romantic {
+    transition: var(--transition-romantic);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  /* Floating Hearts Animation */
+  .floating-hearts {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .floating-hearts::before,
+  .floating-hearts::after {
+    content: '♥';
+    position: absolute;
+    color: hsl(var(--love-red) / 0.3);
+    font-size: 1.5rem;
+    animation: float-heart 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  .floating-hearts::before {
+    left: 20%;
+    animation-delay: -2s;
+  }
+  
+  .floating-hearts::after {
+    right: 20%;
+    animation-delay: -4s;
+  }
+  
+  /* Typing Animation */
+  .typing-text {
+    overflow: hidden;
+    border-right: 0.15em solid hsl(var(--love-red));
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+  
+  /* Hover Effects */
+  .hover-romantic {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-romantic:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-romantic);
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--glow-love);
+  }
+  
+  /* Heart Button Effect */
+  .heart-beat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  
+  .heart-beat:hover {
+    animation-duration: 0.5s;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes float-heart {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) scale(1.1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-5px) scale(0.9);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-20px) translateX(-15px) scale(1.05);
+    opacity: 0.5;
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: hsl(var(--love-red));
+  }
+}
+
+@keyframes heartbeat {
+  0%, 50%, 100% {
+    transform: scale(1);
+  }
+  25%, 75% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--love-red) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--love-red) / 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* Scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
